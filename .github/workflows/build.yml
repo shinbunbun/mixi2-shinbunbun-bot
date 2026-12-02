@@ -9,13 +9,17 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+permissions: {}
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: shinbunbun/mixi2-shinbunbun-bot
 
 jobs:
   malicious:
-    uses: ./.github/workflows/osv-scanner.yml
+    uses: $/.github/workflows/osv-scanner.yml
+    permissions:
+      contents: read
 
   build:
     if: github.event_name == 'pull_request'
